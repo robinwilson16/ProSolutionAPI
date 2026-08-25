@@ -1,0 +1,18 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
+
+{
+  "Jwt": {
+    "Key": "ReplaceThisWithASecureRandomKeyOfAtLeast32Chars!",
+    "Issuer": "ProSolutionApi",
+    "Audience": "ProSolutionApiClient",
+    "ExpiresMinutes": "60"
+  }
+}

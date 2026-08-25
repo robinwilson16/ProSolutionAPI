@@ -1,0 +1,44 @@
+﻿using Microsoft.AspNetCore.OpenApi;
+using Microsoft.OpenApi;
+using Microsoft.OpenApi.Models;
+using ProSolutionAPI2.Models;
+
+namespace ProSolutionAPI2
+{
+    public class BearerSecuritySchemeTransformer : IOpenApiDocumentTransformer
+    {
+        public Task TransformAsync(OpenApiDocument document, OpenApiDocumentTransformerContext context, CancellationToken cancellationToken)
+        {
+            // create a reference to the Bearer security scheme
+            var schemeRef = new OpenApiSecuritySchemeReference
+            {
+                Reference = new OpenApiReference
+                {
+                    Id = "Bearer",
+                    Type = ReferenceType.SecurityScheme
+                }
+            };
+
+            // create the requirement using the reference (values are scope strings)
+            var requirements = new OpenApiSecurityRequirement
+            {
+                [schemeRef] = new List<string>()
+            };
+
+            // ensure components exists and add the scheme definition
+            document.Components ??= new OpenApiComponents();
+            document.Components.SecuritySchemes["Bearer"] = new OpenApiSecurityScheme
+            {
+                Type = SecuritySchemeType.Http,
+                Scheme = "bearer",
+                BearerFormat = "JWT",
+                Description = "Enter your JWT token."
+            };
+
+            // apply globally
+            document.Security = new List<OpenApiSecurityRequirement> { requirements };
+
+            return Task.CompletedTask;
+        }
+    }
+}
