@@ -1,14 +1,14 @@
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using ProSolutionAPI2.Models;
 
 namespace ProSolutionAPI2.Data
 {
-    public class ApplicationDbContext : DbContext
+    // Use IdentityDbContext to include Identity schema (Users, Roles, Claims, etc.)
+    public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
-
-        public DbSet<User> Users { get; set; } = null!;
     }
 }

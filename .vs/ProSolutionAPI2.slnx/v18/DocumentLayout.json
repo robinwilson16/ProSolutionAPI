@@ -7,36 +7,12 @@
       "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\services\\coursemarketingdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\services\\coursemarketingdataservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\controllers\\authenticatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\controllers\\authenticatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\utilities\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\utilities\\passwordhasher.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\controllers\\coursemarketingdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\controllers\\coursemarketingdatacontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\middleware\\exceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\authoperationtransformer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\authoperationtransformer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\bearersecurityschemetransformer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\bearersecurityschemetransformer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -46,23 +22,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{56df62a4-05a3-4e5b-aa1a-99371ccfb997}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "AuthenticateController.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
-              "ViewState": "AgIAAEMAAAAAAAAAAAAAAE0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:12:06.123Z"
             },
             {
               "$type": "Document",
@@ -72,96 +36,36 @@
               "RelativeDocumentMoniker": "ProSolutionAPI2\\appsettings.json",
               "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\appsettings.json",
               "RelativeToolTip": "ProSolutionAPI2\\appsettings.json",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAABYAAAAeAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABkAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-08-25T14:13:51.747Z",
+              "WhenOpened": "2026-08-28T14:32:24.137Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Program.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Program.cs",
-              "ViewState": "AgIAALgAAAAAAAAAAAAAAMEAAAAeAAAAAAAAAA==",
+              "Title": "AuthenticateController.cs",
+              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
+              "RelativeDocumentMoniker": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
+              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
+              "RelativeToolTip": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
+              "ViewState": "AgIAAHEAAAAAAAAAAAAcwIEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:13:48.13Z",
+              "WhenOpened": "2026-08-28T14:29:54.745Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "CourseMarketingDataService.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Services\\CourseMarketingDataService.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Services\\CourseMarketingDataService.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Services\\CourseMarketingDataService.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Services\\CourseMarketingDataService.cs",
-              "ViewState": "AgIAAJkAAAAAAAAAAAAIwGkAAAAuAAAAAAAAAA==",
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
+              "RelativeDocumentMoniker": "ProSolutionAPI2\\Program.cs",
+              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
+              "RelativeToolTip": "ProSolutionAPI2\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:59:53.583Z",
+              "WhenOpened": "2026-08-25T14:13:48.13Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "PasswordHasher.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Utilities\\PasswordHasher.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Utilities\\PasswordHasher.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Utilities\\PasswordHasher.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Utilities\\PasswordHasher.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAUwBcAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:35:59.109Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ExceptionMiddleware.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Middleware\\ExceptionMiddleware.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Middleware\\ExceptionMiddleware.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Middleware\\ExceptionMiddleware.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Middleware\\ExceptionMiddleware.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAABAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:19:24.443Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "CourseMarketingDataController.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\CourseMarketingDataController.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Controllers\\CourseMarketingDataController.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\CourseMarketingDataController.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Controllers\\CourseMarketingDataController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAOAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:12:39.524Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "AuthOperationTransformer.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\AuthOperationTransformer.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\AuthOperationTransformer.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\AuthOperationTransformer.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\AuthOperationTransformer.cs",
-              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:13:22.111Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "BearerSecuritySchemeTransformer.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\BearerSecuritySchemeTransformer.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\BearerSecuritySchemeTransformer.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\BearerSecuritySchemeTransformer.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\BearerSecuritySchemeTransformer.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:13:18.897Z"
             }
           ]
         }

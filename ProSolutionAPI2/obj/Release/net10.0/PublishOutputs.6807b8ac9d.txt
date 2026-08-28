@@ -7,6 +7,7 @@ C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\n
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Azure.Core.dll
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Azure.Identity.dll
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Microsoft.AspNetCore.Authentication.JwtBearer.dll
+C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Microsoft.AspNetCore.OpenApi.dll
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Microsoft.Bcl.AsyncInterfaces.dll
 C:\Users\robin.wilson\source\repos\ProSolutionAPI2\ProSolutionAPI2\obj\Release\net10.0\PubTmp\Out\Microsoft.Bcl.Cryptography.dll

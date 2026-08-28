@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
+using Microsoft.AspNetCore.Identity;
 using ProSolutionAPI.Helpers;
 using ProSolutionAPI.Services;
 using ProSolutionAPI2;
@@ -25,6 +26,18 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionStringApp));
 builder.Services.AddDbContext<MISDbContext>(options =>
     options.UseSqlServer(connectionStringMIS));
+
+// Add ASP.NET Core Identity services (users + roles)
+builder.Services.AddIdentity<IdentityUser, IdentityRole>(options =>
+{
+    // Configure password/lockout settings as needed
+    options.Password.RequireDigit = false;
+    options.Password.RequireUppercase = false;
+    options.Password.RequireNonAlphanumeric = false;
+    options.Password.RequiredLength = 6;
+})
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddDefaultTokenProviders();
 
 // Configure JWT bearer authentication
 var jwtSection = builder.Configuration.GetSection("Jwt");
@@ -182,21 +195,65 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-// Ensure database is created and seed demo user if none exists
+// Ensure databases are created and seed Identity roles and demo user if none exists
 using (var scope = app.Services.CreateScope())
 {
-    var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    db.Database.EnsureCreated();
-    if (!db.Users.Any())
+    // Ensure databases are created
+    var appDb = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+    var misDb = scope.ServiceProvider.GetRequiredService<MISDbContext>();
+    // Apply any pending EF Core migrations before seeding
+    appDb.Database.MigrateAsync().GetAwaiter().GetResult();
+    //misDb.Database.MigrateAsync().GetAwaiter().GetResult();
+
+    // Seed Identity roles and demo Identity user using UserManager/RoleManager
+    var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+    var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+
+    var defaultRole = "User";
+    if (!roleManager.RoleExistsAsync(defaultRole).GetAwaiter().GetResult())
     {
-        var demo = new User
-        {
-            Username = "test",
-            PasswordHash = PasswordHasher.Hash("password")
-        };
-        db.Users.Add(demo);
-        db.SaveChanges();
+        roleManager.CreateAsync(new IdentityRole(defaultRole)).GetAwaiter().GetResult();
     }
+
+    // Ensure an Admin role exists
+    var adminRole = "Admin";
+    if (!roleManager.RoleExistsAsync(adminRole).GetAwaiter().GetResult())
+    {
+        roleManager.CreateAsync(new IdentityRole(adminRole)).GetAwaiter().GetResult();
+    }
+
+    var demoUserName = "test";
+    var demoPassword = "password";
+    var identityUser = userManager.FindByNameAsync(demoUserName).GetAwaiter().GetResult();
+    if (identityUser == null)
+    {
+        identityUser = new IdentityUser { UserName = demoUserName };
+        var created = userManager.CreateAsync(identityUser, demoPassword).GetAwaiter().GetResult();
+        if (created.Succeeded)
+        {
+            userManager.AddToRoleAsync(identityUser, defaultRole).GetAwaiter().GetResult();
+        }
+    }
+
+    // Ensure an admin user exists and is assigned the Admin role
+    var adminUserName = builder.Configuration["Admin:User"] ?? "admin";
+    var adminPassword = builder.Configuration["Admin:Password"] ?? "Admin@123";
+    var adminUser = userManager.FindByNameAsync(adminUserName).GetAwaiter().GetResult();
+    if (adminUser == null)
+    {
+        adminUser = new IdentityUser { UserName = adminUserName };
+        var adminCreated = userManager.CreateAsync(adminUser, adminPassword).GetAwaiter().GetResult();
+        if (adminCreated.Succeeded)
+        {
+            userManager.AddToRoleAsync(adminUser, adminRole).GetAwaiter().GetResult();
+            // also ensure admin has the default User role
+            if (!userManager.IsInRoleAsync(adminUser, defaultRole).GetAwaiter().GetResult())
+            {
+                userManager.AddToRoleAsync(adminUser, defaultRole).GetAwaiter().GetResult();
+            }
+        }
+    }
+    // Seeding completed (no-op change to ensure async seeding block ends correctly)
 }
 
 app.Run();

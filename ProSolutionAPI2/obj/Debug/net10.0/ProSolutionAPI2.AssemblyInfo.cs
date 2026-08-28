@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProSolutionAPI2")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+69a2dc0b7926bcca999b6203eef0ec9b07c11ff1")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProSolutionAPI2")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProSolutionAPI2")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

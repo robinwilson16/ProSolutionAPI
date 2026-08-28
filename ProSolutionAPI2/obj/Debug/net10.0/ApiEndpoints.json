@@ -1,8 +1,24 @@
 [
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "ChangeRoles",
+    "RelativePath": "Authenticate/Admin/ChangeRoles",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.ChangeRolesRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
     "Method": "Register",
-    "RelativePath": "Authenticate/Register",
+    "RelativePath": "Authenticate/Admin/Register",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -10,6 +26,38 @@
       {
         "Name": "req",
         "Type": "ProSolutionAPI2.Controllers.RegisterRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminResetPassword",
+    "RelativePath": "Authenticate/Admin/ResetPassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.AdminResetPasswordRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "ChangePassword",
+    "RelativePath": "Authenticate/ChangePassword",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.ChangePasswordRequest",
         "IsRequired": true
       }
     ],

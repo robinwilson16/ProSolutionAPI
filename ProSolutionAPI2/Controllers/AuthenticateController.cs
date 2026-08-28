@@ -1,10 +1,9 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using ProSolutionAPI2.Data;
-using ProSolutionAPI2.Models;
-using ProSolutionAPI2.Utilities;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -16,26 +15,28 @@ namespace ProSolutionAPI2.Controllers
     public class AuthenticateController : ControllerBase
     {
         private readonly IConfiguration _configuration;
-        private readonly ApplicationDbContext _db;
+        private readonly UserManager<IdentityUser> _userManager;
+        private readonly RoleManager<IdentityRole> _roleManager;
 
-        public AuthenticateController(IConfiguration configuration, ApplicationDbContext db)
+        public AuthenticateController(IConfiguration configuration, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
         {
             _configuration = configuration;
-            _db = db;
+            _userManager = userManager;
+            _roleManager = roleManager;
         }
         [AllowAnonymous]
         [HttpPost("Token")]
-        public IActionResult Token([FromBody] LoginRequest req)
+        public async Task<IActionResult> Token([FromBody] LoginRequest req)
         {
             if (req is null || string.IsNullOrEmpty(req.Username) || string.IsNullOrEmpty(req.Password))
             {
                 return Unauthorized();
             }
 
-            var user = _db.Users.SingleOrDefault(u => u.Username == req.Username);
+            var user = await _userManager.FindByNameAsync(req.Username);
             if (user == null) return Unauthorized();
 
-            if (!PasswordHasher.Verify(user.PasswordHash, req.Password)) return Unauthorized();
+            if (!await _userManager.CheckPasswordAsync(user, req.Password)) return Unauthorized();
 
             var jwtSection = _configuration.GetSection("Jwt");
             var key = jwtSection["Key"];
@@ -49,6 +50,13 @@ namespace ProSolutionAPI2.Controllers
                 new Claim(ClaimTypes.Name, req.Username),
                 new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
+
+            // Include role claims
+            var roles = await _userManager.GetRolesAsync(user);
+            foreach (var role in roles)
+            {
+                claims.Add(new Claim(ClaimTypes.Role, role));
+            }
 
             var keyBytes = Encoding.UTF8.GetBytes(key ?? string.Empty);
             var signingKey = new SymmetricSecurityKey(keyBytes);
@@ -68,30 +76,124 @@ namespace ProSolutionAPI2.Controllers
         }
 
         [Authorize]
-        [HttpPost("Register")]
-        public IActionResult Register([FromBody] RegisterRequest req)
+        [HttpPost("ChangePassword")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest req)
+        {
+            if (req is null || string.IsNullOrWhiteSpace(req.CurrentPassword) || string.IsNullOrWhiteSpace(req.NewPassword))
+            {
+                return BadRequest(new { error = "currentPassword and newPassword are required" });
+            }
+
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var result = await _userManager.ChangePasswordAsync(user, req.CurrentPassword, req.NewPassword);
+            if (!result.Succeeded)
+            {
+                return BadRequest(new { errors = result.Errors.Select(e => e.Description) });
+            }
+
+            return Ok(new { message = "password changed" });
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/Register")]
+        public async Task<IActionResult> Register([FromBody] RegisterRequest req)
         {
             if (req is null || string.IsNullOrWhiteSpace(req.Username) || string.IsNullOrWhiteSpace(req.Password))
             {
                 return BadRequest(new { error = "username and password are required" });
             }
-
             // Prevent duplicate usernames
-            if (_db.Users.Any(u => u.Username == req.Username))
+            if (await _userManager.FindByNameAsync(req.Username) != null)
             {
                 return Conflict(new { error = "username already exists" });
             }
 
-            var user = new User
+            var user = new IdentityUser { UserName = req.Username };
+            var result = await _userManager.CreateAsync(user, req.Password);
+            if (!result.Succeeded)
             {
-                Username = req.Username,
-                PasswordHash = PasswordHasher.Hash(req.Password)
-            };
+                return BadRequest(new { errors = result.Errors.Select(e => e.Description) });
+            }
 
-            _db.Users.Add(user);
-            _db.SaveChanges();
+            // Ensure default role exists and assign
+            var defaultRole = "User";
+            if (!await _roleManager.RoleExistsAsync(defaultRole))
+            {
+                await _roleManager.CreateAsync(new IdentityRole(defaultRole));
+            }
+            await _userManager.AddToRoleAsync(user, defaultRole);
 
             return Ok(new { message = "user created" });
+        }
+
+        // Admin-only: reset another user's password without knowing their current password
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/ResetPassword")]
+        public async Task<IActionResult> AdminResetPassword([FromBody] AdminResetPasswordRequest req)
+        {
+            if (req is null || string.IsNullOrWhiteSpace(req.Username) || string.IsNullOrWhiteSpace(req.NewPassword))
+            {
+                return BadRequest(new { error = "username and newPassword are required" });
+            }
+
+            var user = await _userManager.FindByNameAsync(req.Username);
+            if (user == null) return NotFound(new { error = "user not found" });
+
+            // Generate a password reset token and immediately use it to set the new password
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var result = await _userManager.ResetPasswordAsync(user, token, req.NewPassword);
+            if (!result.Succeeded)
+            {
+                return BadRequest(new { errors = result.Errors.Select(e => e.Description) });
+            }
+
+            return Ok(new { message = "password reset" });
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/ChangeRoles")]
+        public async Task<IActionResult> ChangeRoles([FromBody] ChangeRolesRequest req)
+        {
+            if (req is null || string.IsNullOrWhiteSpace(req.Username) || req.Roles == null)
+            {
+                return BadRequest(new { error = "username and roles are required" });
+            }
+
+            var user = await _userManager.FindByNameAsync(req.Username);
+            if (user == null) return NotFound(new { error = "user not found" });
+
+            // Ensure each requested role exists
+            foreach (var role in req.Roles.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                if (!await _roleManager.RoleExistsAsync(role))
+                {
+                    await _roleManager.CreateAsync(new IdentityRole(role));
+                }
+            }
+
+            var currentRoles = await _userManager.GetRolesAsync(user);
+            var toAdd = req.Roles.Except(currentRoles, StringComparer.OrdinalIgnoreCase).ToList();
+            var toRemove = currentRoles.Except(req.Roles, StringComparer.OrdinalIgnoreCase).ToList();
+
+            var addResult = IdentityResult.Success;
+            var removeResult = IdentityResult.Success;
+
+            if (toAdd.Any()) addResult = await _userManager.AddToRolesAsync(user, toAdd);
+            if (!removeResult.Succeeded && toAdd.Any())
+            {
+                // no-op
+            }
+            if (toRemove.Any()) removeResult = await _userManager.RemoveFromRolesAsync(user, toRemove);
+
+            var errors = new List<string>();
+            if (!addResult.Succeeded) errors.AddRange(addResult.Errors.Select(e => e.Description));
+            if (!removeResult.Succeeded) errors.AddRange(removeResult.Errors.Select(e => e.Description));
+
+            if (errors.Any()) return BadRequest(new { errors });
+
+            return Ok(new { added = toAdd, removed = toRemove });
         }
     }
 
@@ -105,5 +207,23 @@ namespace ProSolutionAPI2.Controllers
     {
         public string? Username { get; set; }
         public string? Password { get; set; }
+    }
+
+    public class ChangePasswordRequest
+    {
+        public string? CurrentPassword { get; set; }
+        public string? NewPassword { get; set; }
+    }
+
+    public class AdminResetPasswordRequest
+    {
+        public string? Username { get; set; }
+        public string? NewPassword { get; set; }
+    }
+
+    public class ChangeRolesRequest
+    {
+        public string? Username { get; set; }
+        public string[]? Roles { get; set; }
     }
 }
