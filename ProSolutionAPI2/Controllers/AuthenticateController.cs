@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using ProSolutionAPI2.Data;
+using ProSolutionAPI2.Models;
+using Microsoft.EntityFrameworkCore;
+using System.Security.Cryptography;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -17,12 +20,14 @@ namespace ProSolutionAPI2.Controllers
         private readonly IConfiguration _configuration;
         private readonly UserManager<IdentityUser> _userManager;
         private readonly RoleManager<IdentityRole> _roleManager;
+        private readonly ApplicationDbContext _db;
 
-        public AuthenticateController(IConfiguration configuration, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+        public AuthenticateController(IConfiguration configuration, UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager, ApplicationDbContext db)
         {
             _configuration = configuration;
             _userManager = userManager;
             _roleManager = roleManager;
+            _db = db;
         }
         [AllowAnonymous]
         [HttpPost("Token")]
@@ -72,7 +77,97 @@ namespace ProSolutionAPI2.Controllers
 
             var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
 
-            return Ok(new { access_token = tokenString, token_type = "Bearer", expires_in = expiresMinutes * 60 });
+            // Create refresh token and persist
+            var refreshDays = int.TryParse(_configuration.GetSection("Jwt")["RefreshExpiresDays"], out var rd) ? rd : 7;
+            var refreshTokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+            var refresh = new RefreshToken
+            {
+                Token = refreshTokenValue,
+                Expires = DateTime.UtcNow.AddDays(refreshDays),
+                Created = DateTime.UtcNow,
+                UserId = user.Id,
+                Revoked = false
+            };
+            _db.RefreshTokens.Add(refresh);
+            await _db.SaveChangesAsync();
+
+            return Ok(new
+            {
+                access_token = tokenString,
+                token_type = "Bearer",
+                expires_in = expiresMinutes * 60,
+                refresh_token = refreshTokenValue,
+                refresh_expires = (int)TimeSpan.FromDays(refreshDays).TotalSeconds
+            });
+        }
+
+        [AllowAnonymous]
+        [HttpPost("Refresh")]
+        public async Task<IActionResult> Refresh([FromBody] RefreshRequest req)
+        {
+            if (req is null || string.IsNullOrWhiteSpace(req.RefreshToken)) return BadRequest(new { error = "refreshToken required" });
+
+            var stored = await _db.RefreshTokens.SingleOrDefaultAsync(r => r.Token == req.RefreshToken);
+            if (stored == null) return Unauthorized(new { error = "invalid refresh token" });
+            if (stored.Revoked) return Unauthorized(new { error = "refresh token revoked" });
+            if (stored.Expires < DateTime.UtcNow) return Unauthorized(new { error = "refresh token expired" });
+
+            var user = await _userManager.FindByIdAsync(stored.UserId);
+            if (user == null) return Unauthorized();
+
+            // Build new JWT
+            var jwtSection = _configuration.GetSection("Jwt");
+            var key = jwtSection["Key"];
+            var issuer = jwtSection["Issuer"];
+            var audience = jwtSection["Audience"];
+            var expiresMinutes = int.TryParse(jwtSection["ExpiresMinutes"], out var m) ? m : 60;
+
+            var claims = new List<Claim>
+            {
+                new Claim(JwtRegisteredClaimNames.Sub, user.UserName ?? string.Empty),
+                new Claim(ClaimTypes.Name, user.UserName ?? string.Empty),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+            };
+            var roles = await _userManager.GetRolesAsync(user);
+            foreach (var role in roles) claims.Add(new Claim(ClaimTypes.Role, role));
+
+            var keyBytes = Encoding.UTF8.GetBytes(key ?? string.Empty);
+            var signingKey = new SymmetricSecurityKey(keyBytes);
+            var creds = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: issuer,
+                audience: audience,
+                claims: claims,
+                expires: DateTime.UtcNow.AddMinutes(expiresMinutes),
+                signingCredentials: creds
+            );
+            var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
+
+            // Revoke old refresh token and issue new one
+            stored.Revoked = true;
+            var refreshDays = int.TryParse(_configuration.GetSection("Jwt")["RefreshExpiresDays"], out var rd2) ? rd2 : 7;
+            var newRefreshTokenValue = Convert.ToBase64String(RandomNumberGenerator.GetBytes(64));
+            stored.ReplacedByToken = newRefreshTokenValue;
+            var newRefresh = new RefreshToken
+            {
+                Token = newRefreshTokenValue,
+                Expires = DateTime.UtcNow.AddDays(refreshDays),
+                Created = DateTime.UtcNow,
+                UserId = user.Id,
+                Revoked = false
+            };
+            _db.RefreshTokens.Add(newRefresh);
+            await _db.SaveChangesAsync();
+
+            return Ok(new
+            {
+                access_token = tokenString,
+                token_type = "Bearer",
+                expires_in = expiresMinutes * 60,
+                refresh_token = newRefreshTokenValue,
+                refresh_expires = (int)TimeSpan.FromDays(refreshDays).TotalSeconds
+            });
         }
 
         [Authorize]
@@ -225,5 +320,10 @@ namespace ProSolutionAPI2.Controllers
     {
         public string? Username { get; set; }
         public string[]? Roles { get; set; }
+    }
+
+    public class RefreshRequest
+    {
+        public string? RefreshToken { get; set; }
     }
 }

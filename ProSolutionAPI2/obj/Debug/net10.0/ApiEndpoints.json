@@ -65,6 +65,22 @@
   },
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "Refresh",
+    "RelativePath": "Authenticate/Refresh",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.RefreshRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
     "Method": "Token",
     "RelativePath": "Authenticate/Token",
     "HttpMethod": "POST",

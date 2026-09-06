@@ -10,5 +10,7 @@ namespace ProSolutionAPI2.Data
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
         }
+
+        public DbSet<ProSolutionAPI2.Models.RefreshToken> RefreshTokens { get; set; } = null!;
     }
 }
