@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using System.Linq;
 
 namespace ProSolutionAPI2.Controllers
 {
@@ -29,9 +30,10 @@ namespace ProSolutionAPI2.Controllers
             _roleManager = roleManager;
             _db = db;
         }
+
         [AllowAnonymous]
-        [HttpPost("Token")]
-        public async Task<IActionResult> Token([FromBody] LoginRequest req)
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login([FromBody] LoginRequest req)
         {
             if (req is null || string.IsNullOrEmpty(req.Username) || string.IsNullOrEmpty(req.Password))
             {
@@ -49,11 +51,16 @@ namespace ProSolutionAPI2.Controllers
             var audience = jwtSection["Audience"];
             var expiresMinutes = int.TryParse(jwtSection["ExpiresMinutes"], out var m) ? m : 60;
 
+            var jti = Guid.NewGuid().ToString();
             var claims = new List<Claim>
             {
-                new Claim(JwtRegisteredClaimNames.Sub, req.Username),
+                // Identity expects the NameIdentifier (user id) claim to locate the user from the principal
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                // keep subject as user id as well
+                new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+                // include the username for convenience
                 new Claim(ClaimTypes.Name, req.Username),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti, jti)
             };
 
             // Include role claims
@@ -76,6 +83,17 @@ namespace ProSolutionAPI2.Controllers
             );
 
             var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
+
+            // Persist issued access token record
+            var access = new AccessToken
+            {
+                Jti = jti,
+                Expires = DateTime.UtcNow.AddMinutes(expiresMinutes),
+                Created = DateTime.UtcNow,
+                UserId = user.Id,
+                Revoked = false
+            };
+            _db.AccessTokens.Add(access);
 
             // Create refresh token and persist
             var refreshDays = int.TryParse(_configuration.GetSection("Jwt")["RefreshExpiresDays"], out var rd) ? rd : 7;
@@ -102,7 +120,7 @@ namespace ProSolutionAPI2.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost("Refresh")]
+        [HttpPost("RefreshLogin")]
         public async Task<IActionResult> Refresh([FromBody] RefreshRequest req)
         {
             if (req is null || string.IsNullOrWhiteSpace(req.RefreshToken)) return BadRequest(new { error = "refreshToken required" });
@@ -122,11 +140,14 @@ namespace ProSolutionAPI2.Controllers
             var audience = jwtSection["Audience"];
             var expiresMinutes = int.TryParse(jwtSection["ExpiresMinutes"], out var m) ? m : 60;
 
+            var jti = Guid.NewGuid().ToString();
             var claims = new List<Claim>
             {
-                new Claim(JwtRegisteredClaimNames.Sub, user.UserName ?? string.Empty),
+                // Use user id for NameIdentifier and subject so UserManager.GetUserAsync(User) can find the user
+                new Claim(ClaimTypes.NameIdentifier, user.Id),
+                new Claim(JwtRegisteredClaimNames.Sub, user.Id),
                 new Claim(ClaimTypes.Name, user.UserName ?? string.Empty),
-                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                new Claim(JwtRegisteredClaimNames.Jti, jti)
             };
             var roles = await _userManager.GetRolesAsync(user);
             foreach (var role in roles) claims.Add(new Claim(ClaimTypes.Role, role));
@@ -143,6 +164,17 @@ namespace ProSolutionAPI2.Controllers
                 signingCredentials: creds
             );
             var tokenString = new JwtSecurityTokenHandler().WriteToken(token);
+
+            // Persist issued access token record for refreshed token
+            var access = new AccessToken
+            {
+                Jti = jti,
+                Expires = DateTime.UtcNow.AddMinutes(expiresMinutes),
+                Created = DateTime.UtcNow,
+                UserId = user.Id,
+                Revoked = false
+            };
+            _db.AccessTokens.Add(access);
 
             // Revoke old refresh token and issue new one
             stored.Revoked = true;
@@ -166,7 +198,7 @@ namespace ProSolutionAPI2.Controllers
                 token_type = "Bearer",
                 expires_in = expiresMinutes * 60,
                 refresh_token = newRefreshTokenValue,
-                refresh_expires = (int)TimeSpan.FromDays(refreshDays).TotalSeconds
+                refresh_expires = (int)TimeSpan.FromDays(refreshDays).TotalSeconds,
             });
         }
 
@@ -189,6 +221,170 @@ namespace ProSolutionAPI2.Controllers
             }
 
             return Ok(new { message = "password changed" });
+        }
+
+        // User self-service: list your own access tokens (metadata only)
+        [Authorize]
+        [HttpGet("AccessTokens")]
+        public async Task<IActionResult> ListMyAccessTokens()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var tokens = await _db.AccessTokens
+                .Where(t => t.UserId == user.Id)
+                .OrderByDescending(t => t.Created)
+                .Select(t => new {
+                    t.Id,
+                    t.Jti,
+                    t.Created,
+                    t.Expires,
+                    t.Revoked
+                })
+                .ToListAsync();
+
+            return Ok(tokens);
+        }
+
+        // User self-service: list your own refresh tokens (metadata only)
+        [Authorize]
+        [HttpGet("RefreshTokens")]
+        public async Task<IActionResult> ListMyRefreshTokens()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var tokens = await _db.RefreshTokens
+                .Where(t => t.UserId == user.Id)
+                .OrderByDescending(t => t.Created)
+                .Select(t => new {
+                    t.Id,
+                    t.Created,
+                    t.Expires,
+                    t.Revoked,
+                    t.ReplacedByToken
+                })
+                .ToListAsync();
+
+            return Ok(tokens);
+        }
+
+        // User self-service: revoke all tokens (refresh + access) for current user (logout everywhere)
+        [Authorize]
+        [HttpPost("Tokens/RevokeAll")]
+        public async Task<IActionResult> RevokeAllMyTokens()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var refreshTokens = await _db.RefreshTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+            var accessTokens = await _db.AccessTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+
+            if (!refreshTokens.Any() && !accessTokens.Any()) return Ok(new { revokedRefresh = 0, revokedAccess = 0 });
+
+            foreach (var rt in refreshTokens) rt.Revoked = true;
+            foreach (var at in accessTokens) at.Revoked = true;
+
+            await _db.SaveChangesAsync();
+            return Ok(new { revokedRefresh = refreshTokens.Count, revokedAccess = accessTokens.Count });
+        }
+
+        // User self-service: revoke one of your access tokens by jti or id
+        [Authorize]
+        [HttpPost("AccessTokens/Revoke")]
+        public async Task<IActionResult> RevokeMyAccessToken([FromBody] RevokeAccessRequest req)
+        {
+            if (req == null) return BadRequest(new { error = "request required" });
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            AccessToken? token = null;
+            if (req.TokenId.HasValue)
+            {
+                token = await _db.AccessTokens.SingleOrDefaultAsync(t => t.Id == req.TokenId.Value && t.UserId == user.Id);
+            }
+            else if (!string.IsNullOrWhiteSpace(req.Jti))
+            {
+                token = await _db.AccessTokens.SingleOrDefaultAsync(t => t.Jti == req.Jti && t.UserId == user.Id);
+            }
+            else
+            {
+                return BadRequest(new { error = "TokenId or Jti required" });
+            }
+
+            if (token == null) return NotFound(new { error = "access token not found" });
+            token.Revoked = true;
+            await _db.SaveChangesAsync();
+            return Ok(new { message = "revoked" });
+        }
+
+        // User self-service: revoke all access tokens for current user (logout everywhere)
+        [Authorize]
+        [HttpPost("AccessTokens/RevokeAll")]
+        public async Task<IActionResult> RevokeAllMyAccessTokens()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var tokens = await _db.AccessTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+            if (!tokens.Any()) return Ok(new { revoked = 0 });
+
+            foreach (var t in tokens)
+            {
+                t.Revoked = true;
+            }
+
+            await _db.SaveChangesAsync();
+            return Ok(new { revoked = tokens.Count });
+        }
+
+        // User self-service: revoke one of your refresh tokens by token value or id
+        [Authorize]
+        [HttpPost("RefreshTokens/Revoke")]
+        public async Task<IActionResult> RevokeMyRefreshToken([FromBody] RevokeRefreshRequest req)
+        {
+            if (req == null) return BadRequest(new { error = "request required" });
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            RefreshToken? token = null;
+            if (req.TokenId.HasValue)
+            {
+                token = await _db.RefreshTokens.SingleOrDefaultAsync(t => t.Id == req.TokenId.Value && t.UserId == user.Id);
+            }
+            else if (!string.IsNullOrWhiteSpace(req.RefreshToken))
+            {
+                token = await _db.RefreshTokens.SingleOrDefaultAsync(t => t.Token == req.RefreshToken && t.UserId == user.Id);
+            }
+            else
+            {
+                return BadRequest(new { error = "TokenId or RefreshToken required" });
+            }
+
+            if (token == null) return NotFound(new { error = "refresh token not found" });
+            token.Revoked = true;
+            await _db.SaveChangesAsync();
+            return Ok(new { message = "revoked" });
+        }
+
+        // User self-service: revoke all refresh tokens for current user (logout everywhere)
+        [Authorize]
+        [HttpPost("RefreshTokens/RevokeAll")]
+        public async Task<IActionResult> RevokeAllMyRefreshTokens()
+        {
+            var user = await _userManager.GetUserAsync(User);
+            if (user == null) return Unauthorized();
+
+            var tokens = await _db.RefreshTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+            if (!tokens.Any()) return Ok(new { revoked = 0 });
+
+            foreach (var t in tokens)
+            {
+                t.Revoked = true;
+            }
+
+            await _db.SaveChangesAsync();
+            return Ok(new { revoked = tokens.Count });
         }
 
         [Authorize(Roles = "Admin")]
@@ -290,6 +486,130 @@ namespace ProSolutionAPI2.Controllers
 
             return Ok(new { added = toAdd, removed = toRemove });
         }
+
+        // Admin: revoke all tokens (refresh + access) for a given user
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/Tokens/RevokeAll")]
+        public async Task<IActionResult> AdminRevokeAllTokens([FromBody] AdminRevokeAllRequest req)
+        {
+            if (req == null || string.IsNullOrWhiteSpace(req.Username)) return BadRequest(new { error = "username required" });
+
+            var user = await _userManager.FindByNameAsync(req.Username);
+            if (user == null) return NotFound(new { error = "user not found" });
+
+            var refreshTokens = await _db.RefreshTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+            var accessTokens = await _db.AccessTokens.Where(t => t.UserId == user.Id && !t.Revoked).ToListAsync();
+
+            foreach (var rt in refreshTokens) rt.Revoked = true;
+            foreach (var at in accessTokens) at.Revoked = true;
+
+            await _db.SaveChangesAsync();
+
+            return Ok(new { revokedRefresh = refreshTokens.Count, revokedAccess = accessTokens.Count });
+        }
+
+        // Admin: list access tokens for any user
+        [Authorize(Roles = "Admin")]
+        [HttpGet("Admin/AccessTokens/{username}")]
+        public async Task<IActionResult> AdminListAccessTokens(string username)
+        {
+            if (string.IsNullOrWhiteSpace(username)) return BadRequest();
+            var user = await _userManager.FindByNameAsync(username);
+            if (user == null) return NotFound(new { error = "user not found" });
+
+            var tokens = await _db.AccessTokens
+                .Where(t => t.UserId == user.Id)
+                .OrderByDescending(t => t.Created)
+                .Select(t => new {
+                    t.Id,
+                    t.Jti,
+                    t.Created,
+                    t.Expires,
+                    t.Revoked
+                })
+                .ToListAsync();
+
+            return Ok(tokens);
+        }
+
+        // Admin: list refresh tokens for any user
+        [Authorize(Roles = "Admin")]
+        [HttpGet("Admin/RefreshTokens/{username}")]
+        public async Task<IActionResult> AdminListRefreshTokens(string username)
+        {
+            if (string.IsNullOrWhiteSpace(username)) return BadRequest();
+            var user = await _userManager.FindByNameAsync(username);
+            if (user == null) return NotFound(new { error = "user not found" });
+
+            var tokens = await _db.RefreshTokens
+                .Where(t => t.UserId == user.Id)
+                .OrderByDescending(t => t.Created)
+                .Select(t => new {
+                    t.Id,
+                    t.Token,
+                    t.Created,
+                    t.Expires,
+                    t.Revoked,
+                    t.ReplacedByToken
+                })
+                .ToListAsync();
+
+            return Ok(tokens);
+        }
+
+        // Admin: revoke a access token for any user by id or jti
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/AccessTokens/Revoke")]
+        public async Task<IActionResult> AdminRevokeAccessToken([FromBody] AdminRevokeAccessRequest req)
+        {
+            if (req == null) return BadRequest(new { error = "request required" });
+
+            AccessToken? token = null;
+            if (req.TokenId.HasValue)
+            {
+                token = await _db.AccessTokens.SingleOrDefaultAsync(t => t.Id == req.TokenId.Value);
+            }
+            else if (!string.IsNullOrWhiteSpace(req.Jti))
+            {
+                token = await _db.AccessTokens.SingleOrDefaultAsync(t => t.Jti == req.Jti);
+            }
+            else
+            {
+                return BadRequest(new { error = "TokenId or Jti required" });
+            }
+
+            if (token == null) return NotFound(new { error = "access token not found" });
+            token.Revoked = true;
+            await _db.SaveChangesAsync();
+            return Ok(new { message = "revoked" });
+        }
+
+        // Admin: revoke a refresh token for any user by id or token value
+        [Authorize(Roles = "Admin")]
+        [HttpPost("Admin/RefreshTokens/Revoke")]
+        public async Task<IActionResult> AdminRevokeRefreshToken([FromBody] AdminRevokeRefreshRequest req)
+        {
+            if (req == null) return BadRequest(new { error = "request required" });
+
+            RefreshToken? token = null;
+            if (req.TokenId.HasValue)
+            {
+                token = await _db.RefreshTokens.SingleOrDefaultAsync(t => t.Id == req.TokenId.Value);
+            }
+            else if (!string.IsNullOrWhiteSpace(req.RefreshToken))
+            {
+                token = await _db.RefreshTokens.SingleOrDefaultAsync(t => t.Token == req.RefreshToken);
+            }
+            else
+            {
+                return BadRequest(new { error = "TokenId or RefreshToken required" });
+            }
+
+            if (token == null) return NotFound(new { error = "refresh token not found" });
+            token.Revoked = true;
+            await _db.SaveChangesAsync();
+            return Ok(new { message = "revoked" });
+        }
     }
 
     public class LoginRequest
@@ -325,5 +645,36 @@ namespace ProSolutionAPI2.Controllers
     public class RefreshRequest
     {
         public string? RefreshToken { get; set; }
+    }
+
+    public class RevokeRefreshRequest
+    {
+        public int? TokenId { get; set; }
+        public string? RefreshToken { get; set; }
+    }
+
+    public class AdminRevokeRefreshRequest
+    {
+        public int? TokenId { get; set; }
+        public string? RefreshToken { get; set; }
+    }
+
+    public class RevokeAccessRequest
+    {
+        public int? TokenId { get; set; }
+        public string? Jti { get; set; }
+        public string? AccessToken { get; set; }
+    }
+
+    public class AdminRevokeAccessRequest
+    {
+        public int? TokenId { get; set; }
+        public string? Jti { get; set; }
+        public string? AccessToken { get; set; }
+    }
+
+    public class AdminRevokeAllRequest
+    {
+        public string? Username { get; set; }
     }
 }

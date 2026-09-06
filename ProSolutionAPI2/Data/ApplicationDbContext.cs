@@ -12,5 +12,19 @@ namespace ProSolutionAPI2.Data
         }
 
         public DbSet<ProSolutionAPI2.Models.RefreshToken> RefreshTokens { get; set; } = null!;
+        public DbSet<ProSolutionAPI2.Models.AccessToken> AccessTokens { get; set; } = null!;
+
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            // Configure AccessToken schema: limit Jti length so it can be indexed and index it
+            builder.Entity<ProSolutionAPI2.Models.AccessToken>(b =>
+            {
+                b.Property(p => p.Jti).HasMaxLength(450).IsRequired();
+                b.Property(p => p.UserId).HasMaxLength(450).IsRequired();
+                b.HasIndex(p => p.Jti).HasDatabaseName("IX_AccessTokens_Jti").IsUnique();
+            });
+        }
     }
 }

@@ -3,20 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\controllers\\authenticatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\controllers\\authenticatecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|solutionrelative:prosolutionapi2\\models\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B5477F7B-A14A-9098-7A61-955823E3F98A}|ProSolutionAPI2\\ProSolutionAPI2.csproj|c:\\users\\robin.wilson\\source\\repos\\prosolutionapi2\\prosolutionapi2\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -30,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -38,64 +30,42 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ApplicationDbContext.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAIBQwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-28T14:51:25.139Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "RefreshToken.cs",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Models\\RefreshToken.cs",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\Models\\RefreshToken.cs",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Models\\RefreshToken.cs",
-              "RelativeToolTip": "ProSolutionAPI2\\Models\\RefreshToken.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-28T14:50:54.894Z"
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\appsettings.json",
-              "RelativeDocumentMoniker": "ProSolutionAPI2\\appsettings.json",
-              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\appsettings.json",
-              "RelativeToolTip": "ProSolutionAPI2\\appsettings.json",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAAABcAAAAEAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-08-28T14:32:24.137Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
               "Title": "AuthenticateController.cs",
               "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
               "RelativeDocumentMoniker": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
               "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
               "RelativeToolTip": "ProSolutionAPI2\\Controllers\\AuthenticateController.cs",
-              "ViewState": "AgIAABwAAAAAAAAAAABRwOAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYCAAAAAAAAAAAMwBgCAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-28T14:29:54.745Z"
+              "WhenOpened": "2026-09-06T15:23:35.375Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 1,
               "Title": "Program.cs",
               "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
               "RelativeDocumentMoniker": "ProSolutionAPI2\\Program.cs",
               "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Program.cs",
               "RelativeToolTip": "ProSolutionAPI2\\Program.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAAgAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAPkAAAAAAAAAAAAAABMBAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T14:13:48.13Z"
+              "WhenOpened": "2026-09-06T15:21:41.884Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Users\\robin.wilson\\source\\repos\\ProSolutionAPI2\\ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "ProSolutionAPI2\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAmwB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-09-06T15:18:14.363Z",
+              "EditorCaption": ""
             }
           ]
         }

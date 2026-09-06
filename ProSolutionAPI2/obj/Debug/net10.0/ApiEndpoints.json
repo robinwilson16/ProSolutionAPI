@@ -1,6 +1,74 @@
 [
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "ListMyAccessTokens",
+    "RelativePath": "Authenticate/AccessTokens",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "RevokeMyAccessToken",
+    "RelativePath": "Authenticate/AccessTokens/Revoke",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.RevokeAccessRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "RevokeAllMyAccessTokens",
+    "RelativePath": "Authenticate/AccessTokens/RevokeAll",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminListAccessTokens",
+    "RelativePath": "Authenticate/Admin/AccessTokens/{username}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "username",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminRevokeAccessToken",
+    "RelativePath": "Authenticate/Admin/AccessTokens/Revoke",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.AdminRevokeAccessRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
     "Method": "ChangeRoles",
     "RelativePath": "Authenticate/Admin/ChangeRoles",
     "HttpMethod": "POST",
@@ -10,6 +78,38 @@
       {
         "Name": "req",
         "Type": "ProSolutionAPI2.Controllers.ChangeRolesRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminListRefreshTokens",
+    "RelativePath": "Authenticate/Admin/RefreshTokens/{username}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "username",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminRevokeRefreshToken",
+    "RelativePath": "Authenticate/Admin/RefreshTokens/Revoke",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.AdminRevokeRefreshRequest",
         "IsRequired": true
       }
     ],
@@ -49,6 +149,22 @@
   },
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "AdminRevokeAllTokens",
+    "RelativePath": "Authenticate/Admin/Tokens/RevokeAll",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.AdminRevokeAllRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
     "Method": "ChangePassword",
     "RelativePath": "Authenticate/ChangePassword",
     "HttpMethod": "POST",
@@ -65,8 +181,24 @@
   },
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "Login",
+    "RelativePath": "Authenticate/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "ProSolutionAPI2.Controllers.LoginRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
     "Method": "Refresh",
-    "RelativePath": "Authenticate/Refresh",
+    "RelativePath": "Authenticate/RefreshLogin",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -81,18 +213,48 @@
   },
   {
     "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
-    "Method": "Token",
-    "RelativePath": "Authenticate/Token",
+    "Method": "ListMyRefreshTokens",
+    "RelativePath": "Authenticate/RefreshTokens",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "RevokeMyRefreshToken",
+    "RelativePath": "Authenticate/RefreshTokens/Revoke",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "req",
-        "Type": "ProSolutionAPI2.Controllers.LoginRequest",
+        "Type": "ProSolutionAPI2.Controllers.RevokeRefreshRequest",
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "RevokeAllMyRefreshTokens",
+    "RelativePath": "Authenticate/RefreshTokens/RevokeAll",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProSolutionAPI2.Controllers.AuthenticateController",
+    "Method": "RevokeAllMyTokens",
+    "RelativePath": "Authenticate/Tokens/RevokeAll",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

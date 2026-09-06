@@ -66,6 +66,27 @@ if (!string.IsNullOrEmpty(jwtKey))
             ValidAudience = jwtAudience,
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey))
         };
+        options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
+        {
+            OnTokenValidated = async ctx =>
+            {
+                // Check that the token's jti hasn't been revoked
+                var jti = ctx.Principal?.FindFirst(System.IdentityModel.Tokens.Jwt.JwtRegisteredClaimNames.Jti)?.Value;
+                var userId = ctx.Principal?.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+                if (string.IsNullOrEmpty(jti) || string.IsNullOrEmpty(userId))
+                {
+                    ctx.Fail("Invalid token");
+                    return;
+                }
+
+                var db = ctx.HttpContext.RequestServices.GetRequiredService<ApplicationDbContext>();
+                var token = await db.AccessTokens.SingleOrDefaultAsync(t => t.Jti == jti && t.UserId == userId);
+                if (token == null || token.Revoked)
+                {
+                    ctx.Fail("Token revoked or not recognized");
+                }
+            }
+        };
     });
 }
 
